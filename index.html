@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIERRA Studio</title>
+<meta name="claude:search" content="A dark, elegant portfolio for TIERRA Studio, a creative studio for social media, film, print, flyers, web design and brand identity. Ivory serif type over a full-bleed photograph, a row of category tabs that each open a seamless gallery, monthly partnership packages and an enquiry form. It reads like a fashion house lookbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+<style>
+/* VOICE luxury maison: almost silent, the work speaks
+   IDEA a fashion lookbook: photographic cover, then one chapter of work at a time
+   PICTURE a full-bleed photograph on the cover; seamless galleries below
+   COLOUR black ground, ivory ink, warm grey for quiet labels
+   TYPE Cormorant Garamond light and italic; Pinyon Script wordmark
+   LAYOUT cover, tabs, gallery, partnerships, enquiry */
+:root{color-scheme:dark;--bg:#060606;--ink:#efe9de;--mute:#8f877c;--line:rgba(239,233,222,.16);--card:#141414}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 19px/1.5 "Cormorant Garamond",Garamond,"Times New Roman","Noto Sans Egyptian Hieroglyphs",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:300;line-height:1;text-wrap:balance}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.glyph{font-family:"Noto Sans Egyptian Hieroglyphs",serif;font-style:normal}
+.sc{font:400 12.5px/1.4 "Cormorant Garamond",serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tick{background:var(--ink);color:#000;overflow:hidden;white-space:nowrap;font-size:15px;font-style:italic;padding:7px 0}
+.tick div{display:inline-block;animation:run 44s linear infinite}
+.tick span{padding-right:2.6em}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<style>
+.hero{position:relative;height:min(76svh,700px);min-height:460px;overflow:hidden;background:#1a1612}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;filter:saturate(.9);transform:scale(1.04);animation:drift 18s ease-out forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.25) 40%,rgba(0,0,0,.55))}
+.nav{position:absolute;z-index:2;top:0;left:0;right:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;border-bottom:1px solid rgba(239,233,222,.3)}
+.nav nav{display:flex;gap:28px}
+.nav a{text-decoration:none}
+.nav nav a{font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+.nav a:hover{opacity:.65}
+.mark{font-family:"Pinyon Script",cursive;font-size:48px;line-height:1;padding-top:4px}
+.nav .r{justify-self:end;font-style:italic}
+.mid{position:absolute;z-index:2;inset:72px 0 0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 20px}
+.mid h1{font-size:clamp(38px,min(6vw,9svh),92px);max-width:10.5em;line-height:.98;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.mid h1 .glyph{font-size:.5em;vertical-align:.12em}
+.mid p{margin:22px 0 0;font-size:22px;font-style:italic}
+.box{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 40px;border:1px solid currentColor;text-decoration:none;font:400 12.5px "Cormorant Garamond",serif;letter-spacing:.26em;text-transform:uppercase;transition:background .3s,color .3s;background:none;color:var(--ink);cursor:pointer}
+.box:hover{background:var(--ink);color:#000}
+.mid .box{margin-top:30px}
+@media(max-width:720px){.nav nav{display:none}.nav .r{font-size:15px}}
+</style>
+<header class="hero" id="top">
+  <img src="img/tn/silhouette.jpg" alt="">
+  <div class="nav pad">
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+    <a class="mark" href="#top">Tierra</a>
+    <a class="r" href="#contact">hello@muzii.world</a>
+  </div>
+  <div class="mid">
+    <h1>A bespoke creative studio spanning graphic design, photography &amp; social media <span class="glyph">𓇢𓆸</span></h1>
+    <p>By Muzii</p>
+    <a class="box" href="#work">View work</a>
+  </div>
+</header>
+
+<style>
+.work{padding-top:clamp(36px,4vw,60px);max-width:1320px;margin:0 auto}
+.cards{display:flex;justify-content:center;flex-wrap:wrap;gap:6px clamp(18px,3vw,44px)}
+.card{background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);font:300 italic clamp(22px,2.2vw,30px) "Cormorant Garamond",serif;padding:4px 0;cursor:pointer;transition:color .3s,border-color .3s}
+.card:hover{color:var(--ink)}
+.card[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+</style>
+<section class="work pad" id="work">
+  <div class="cards" role="tablist" aria-label="Work" id="cards"></div>
+</section>
+
+<style>
+.gallery{max-width:1320px;margin:0 auto;padding-top:clamp(26px,3vw,44px)}
+.ghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px;padding-bottom:22px;border-top:1px solid var(--line);padding-top:24px}
+.ghead h2{font-size:clamp(34px,4vw,56px);font-style:italic}
+.sub{display:flex;flex-wrap:wrap;gap:6px 26px}
+.sub button{background:none;border:0;border-bottom:1px solid transparent;color:var(--mute);font:300 italic 22px "Cormorant Garamond",serif;padding:2px 0;cursor:pointer}
+.sub button:hover{color:var(--ink)}
+.sub button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.ghead p{margin:0;color:var(--mute);font-style:italic}
+.panel{animation:fade .6s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.grid{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+.grid>*{aspect-ratio:var(--r,3/4);overflow:hidden;background:var(--card)}
+.grid img{width:100%;height:100%;object-fit:cover}
+.grid .ig{display:grid;place-content:center;justify-items:center;gap:10px;text-decoration:none;text-align:center;padding:16px;border:1px solid var(--line);background:none}
+.grid .ig span:first-child{font-style:italic;font-size:clamp(22px,2.4vw,32px)}
+.grid .ig:hover{background:var(--ink);color:#000}
+.web{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1080px;margin:0 auto}
+.browser{border:1px solid var(--line);background:#000}
+.bar{display:flex;gap:7px;align-items:center;height:26px;padding:0 10px;border-bottom:1px solid var(--line)}
+.bar i{width:7px;height:7px;border:1px solid var(--mute);border-radius:50%}
+.bar span{margin-left:8px;font-size:14px;font-style:italic;color:var(--mute)}
+.shots{position:relative;aspect-ratio:16/10;overflow:hidden}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity 1.4s}
+.shots img.on{opacity:1}
+.web h3{font-size:clamp(28px,2.6vw,38px);font-style:italic;margin-bottom:10px}
+.web .stack{margin:0 0 18px;color:var(--mute)}
+.web ul{list-style:none;margin:0 0 26px;padding:0;border-top:1px solid var(--line)}
+.web li{padding:9px 0;border-bottom:1px solid var(--line)}
+.films{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.films a{text-decoration:none}
+.films .im{position:relative;aspect-ratio:9/14;overflow:hidden;background:var(--card)}
+.films img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
+.films a:hover img{transform:scale(1.04)}
+.films .im::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border:1px solid rgba(255,255,255,.9);border-radius:50%;background:rgba(0,0,0,.2)}
+.films .im::before{content:"";position:absolute;z-index:1;left:50%;top:50%;margin:-9px 0 0 -5px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.films p{margin:10px 0 0;display:flex;justify-content:space-between;gap:8px}
+.films p span:first-child{font-style:italic}
+@media(max-width:820px){.web{grid-template-columns:1fr}}
+@media(max-width:720px){.grid{--n:2!important}.films{--n:2!important}}
+</style>
+<section class="gallery pad" id="gallery" role="tabpanel" aria-live="polite">
+  <div class="ghead"><h2 id="gTitle"></h2><div id="gSide"></div></div>
+  <div class="panel" id="panel"></div>
+</section>
+
+<style>
+.svc{padding-top:clamp(90px,11vw,160px);padding-bottom:clamp(56px,7vw,100px);max-width:1240px;margin:0 auto;text-align:center}
+.svc h2{font-size:clamp(40px,5.6vw,80px);font-style:italic}
+.svc .lede{margin:14px 0 48px;color:var(--mute);font-style:italic;font-size:21px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plans div{padding:30px 20px}
+.plans div+div{border-left:1px solid var(--line)}
+.plans h3{font-size:clamp(28px,2.6vw,38px);margin-bottom:10px}
+.plans p{margin:0;color:var(--mute)}
+.add{margin:26px 0 0;color:var(--mute);font-style:italic}
+@media(max-width:760px){.plans{grid-template-columns:1fr}.plans div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="svc pad" id="services">
+  <h2>Monthly partnerships</h2>
+  <p class="lede">Six months or longer · limited openings each season</p>
+  <div class="plans">
+    <div><h3>Brand design</h3><p>Four custom pieces a month</p></div>
+    <div><h3>Brand &amp; social</h3><p>Six pieces, a content plan &amp; captions</p></div>
+    <div><h3>Full creative</h3><p>Everything, plus website &amp; print</p></div>
+  </div>
+  <p class="add">Photography and film shoots available as add-ons</p>
+</section>
+
+<style>
+.end{padding-top:clamp(80px,10vw,140px);padding-bottom:28px;border-top:1px solid var(--line)}
+.ctop{text-align:center}
+.ctop h2{font-size:clamp(40px,6vw,92px);font-style:italic}
+.ctop p{margin:14px 0 0;color:var(--mute);font-style:italic;font-size:21px}
+form{max-width:720px;margin:44px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px}
+label{display:grid;gap:6px}
+label.full{grid-column:1/-1}
+input,textarea,select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:300 19px "Cormorant Garamond",serif;padding:8px 0;border-radius:0}
+select option{background:#111;color:var(--ink)}
+textarea{resize:vertical;min-height:120px}
+input:focus,textarea:focus,select:focus{border-color:var(--ink);outline:none}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.note{margin:0;color:var(--mute);font-size:17px}
+.small{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:clamp(64px,8vw,110px);padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:16px}
+.small a{text-decoration:none}.small a:hover{color:var(--ink)}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+</style>
+<footer class="end pad" id="contact">
+  <div class="ctop">
+    <h2>Let's work together</h2>
+    <p>hello@muzii.world</p>
+  </div>
+  <form id="form" novalidate>
+    <label><span class="sc">Name</span><input id="fName" name="name" autocomplete="name" required></label>
+    <label><span class="sc">Email</span><input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+    <label class="full"><span class="sc">Interested in</span>
+      <select id="fType"><option>Brand design</option><option>Brand &amp; social</option><option>Full creative</option><option>Something else</option></select></label>
+    <label class="full"><span class="sc">Message</span><textarea id="fMsg" name="message" required></textarea></label>
+    <div class="send"><button class="box" type="submit">Send enquiry</button><button class="box" type="button" id="copy">Copy address</button><p class="note" id="note" aria-live="polite"></p></div>
+  </form>
+  <div class="small"><span>TIERRA Studio by Muzii</span><a href="https://www.instagram.com/tierra__studio/">Instagram</a></div>
+</footer>
+
+<script>
+{
+  const words=['Social media','Film','Print','Flyers','Web design','Brand identity'];
+  document.getElementById('tick').innerHTML=words.map(w=>`<span>✰ ${w}</span>`).join('').repeat(4);
+
+  const grid=(list,n,r)=>`<div class="grid" style="--n:${n};--r:${r}">${list.map(f=>`<div><img src="img/${f}.jpg" alt="" loading="lazy"></div>`).join('')}</div>`;
+  const ig='https://www.instagram.com/';
+  const social={
+    'Pioneer Winter':()=>`<div class="grid" style="--n:4;--r:3/4">${['party1','party2','party3','every','dec','reach','glass','belly','g1','g2','g3','plates','mask','fringe','embrace'].map(f=>`<div><img src="img/feed/${f}.jpg" alt="" loading="lazy"></div>`).join('')}<a class="ig" href="${ig}thepioneerwinter/"><span>See it live</span><span class="sc">@thepioneerwinter</span></a></div>`,
+    'Skin on Earth':()=>grid(['soe/earthskin','soe/triptych1','soe/hands','soe/bowl','soe/triptych2','soe/touch','soe/triptych3','soe/mist'],4,'9/16'),
+    'Angels Only':()=>grid(['reels/ao-tent','ao/neongold','ao/rose','ao/hug','ao/crowd','reels/ao-heels','ao/standard','ao/cocktail','ao/pink','ao/rose-duo','ao/neonblue','ao/bag','ao/flowers','ao/matcha','reels/ao-tattoo','ao/rack'],4,'9/16'),
+    'TIERNA':()=>grid(['tn/silhouette','tn/skyline','tn/hibiscus','tn/rocks','tn/forest-tee','tn/pearls','tn/lying','tn/costa-dress','tn/flower-suit','tn/cove','tn/wade','tn/beach'],4,'3/4')
+  };
+  const site=['site-hero','site-grid','site-product','site-size'];
+  const films=[['film/pw-gold','Pioneer Winter Collective','Dance film','reel/DgayU9-hv-0/'],['soe/hands','Skin on Earth','400+ likes','p/DbGaRWRwpwh/'],['soe/bowl','Skin on Earth','Earth Skin facial','p/DcjHkTtgesQ/'],['soe/triptych2','Skin on Earth','Triptych edit','p/DdcWoFlziIa/'],['reels/ao-tent','Angels Only','178K views','angelsonlymiami/reel/DQJqq6sDE2L/'],['reels/tn-rocks','TIERNA','103K views','tierna.co/reel/C9iKBtgOGAy/']];
+  const sections=[
+    ['Social',null,''],
+    ['Film',()=>`<div class="films">${films.map(([f,t,v,u])=>`<a href="${ig+u}" target="_blank" rel="noopener"><div class="im"><img src="img/${f}.jpg" alt="${t} video" loading="lazy"></div><p><span>${t}</span><span class="sc">${v}</span></p></a>`).join('')}</div>`,'Shot, cut &amp; edited by me · tap to watch'],
+    ['Print',()=>grid(['print/magazine','print/banner','print/tote','print/tees','print/catalog','tierra-2'],3,'1/1'),'Magazines, banners, apparel &amp; catalogs'],
+    ['Flyers',()=>grid(['flyers/ao-holiday','flyers/pw-trust','flyers/ao-summer','flyers/ao-cake','flyers/ao-fall','flyers/pw-collage','flyers/ao-selfcare','wmim/balalove','flyers/ao-mango','flyers/ao-april','wmim/5k','flyers/ao-shell','flyers/ao-amaranth','flyers/pw-nov','flyers/ao-march','wmim/grief','flyers/ao-standard','wmim/after','flyers/ao-moon','wmim/atomik'],4,'3/4'),'Event posters &amp; campaigns'],
+    ['Web / CSS',()=>`<div class="web"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>tierna.co</span></div><div class="shots">${site.map((f,i)=>`<img src="img/${f}.jpg" alt="tierna.co" class="${i?'':'on'}">`).join('')}</div></div><div><h3>tierna.co</h3><p class="stack">Custom HTML, CSS &amp; JavaScript on Big Cartel</p><ul><li>Full-screen photo homepage</li><li>Interactive size finder</li><li>Customer reviews, word for word</li><li>Built mobile-first</li></ul><a class="box" href="https://www.tierna.co">Visit site</a></div></div>`,'Designed &amp; coded by me'],
+    ['Brand identity',()=>grid(['print/housewolf','print/ola','print/bottle','print/cards'],4,'3/4'),'Logos, palettes &amp; brand kits']
+  ];
+  const cards=document.getElementById('cards'),panel=document.getElementById('panel'),gTitle=document.getElementById('gTitle'),gSide=document.getElementById('gSide');
+  cards.innerHTML=sections.map(([t],i)=>`<button class="card" type="button" role="tab" id="c${i}" aria-selected="${i?'false':'true'}">${t}</button>`).join('');
+  let timer;
+  const startShots=()=>{clearInterval(timer);const shots=panel.querySelector('.shots');if(shots&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let s=0;timer=setInterval(()=>{const im=shots.children;im[s].classList.remove('on');s=(s+1)%im.length;im[s].classList.add('on')},3800)}};
+  const fade=()=>{panel.style.animation='none';panel.offsetHeight;panel.style.animation=''};
+  const showSocial=name=>{[...gSide.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===name)));fade();panel.innerHTML=social[name]()};
+  const select=(i,scroll)=>{
+    [...cards.children].forEach((b,k)=>b.setAttribute('aria-selected',String(k===i)));
+    const [t,render,line]=sections[i];
+    gTitle.textContent=t==='Social'?'Social media':t;
+    document.getElementById('gallery').setAttribute('aria-labelledby','c'+i);
+    if(t==='Social'){gSide.innerHTML=`<div class="sub">${Object.keys(social).map(k=>`<button type="button" aria-pressed="false">${k}</button>`).join('')}</div>`;showSocial('Pioneer Winter')}
+    else{gSide.innerHTML=`<p>${line}</p>`;fade();panel.innerHTML=render()}
+    startShots();
+    if(scroll)document.getElementById('gallery').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  cards.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)select([...cards.children].indexOf(b),true)});
+  cards.addEventListener('keydown',e=>{const k=[...cards.children].indexOf(document.activeElement);if(k<0)return;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const n=(k+d+sections.length)%sections.length;cards.children[n].focus();select(n,false)});
+  gSide.addEventListener('click',e=>{const b=e.target.closest('.sub button');if(b)showSocial(b.textContent)});
+  select(0,false);
+
+  const note=document.getElementById('note');
+  document.getElementById('form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=document.getElementById('fName').value.trim(),email=document.getElementById('fEmail').value.trim(),msg=document.getElementById('fMsg').value.trim(),type=document.getElementById('fType').value;
+    if(!name||!email||!msg){note.textContent='Please add your name, email and a message.';return}
+    const subject=`Enquiry: ${type} · ${name}`;
+    const body=`${msg}\n\n${name}\n${email}`;
+    const url='https://mail.google.com/mail/?view=cm&fs=1&to=hello@muzii.world&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    const w=window.open(url,'_blank','noopener');
+    note.textContent=w?'Your message is ready to send in the new tab.':'Your browser blocked the new tab. Please email hello@muzii.world.';
+    if(!w){location.href='mailto:hello@muzii.world?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
+  });
+  document.getElementById('copy').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('hello@muzii.world');note.textContent='Copied'}
+    catch(e){note.textContent='hello@muzii.world'}
+  });
+}
+</script>
+</body>
+</html>
