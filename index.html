@@ -179,10 +179,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);outline:none}
     <h2>Let's work together</h2>
     <p>hello@muzii.world</p>
   </div>
-  <form id="form" action="https://formsubmit.co/hello@muzii.world" method="POST">
-    <input type="hidden" name="_subject" value="New enquiry from muzii.world">
-    <input type="hidden" name="_template" value="table">
-    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <form id="form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="0245cc18-83fb-465a-8291-db15d8c55f97">
+    <input type="hidden" name="subject" value="New enquiry from muzii.world">
+    <input type="hidden" name="from_name" value="muzii.world">
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <label><span class="sc">Name</span><input id="fName" name="name" autocomplete="name" required></label>
     <label><span class="sc">Email</span><input id="fEmail" name="email" type="email" autocomplete="email" required></label>
     <label class="full"><span class="sc">Interested in</span>
@@ -244,13 +245,15 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);outline:none}
     if(!form.checkValidity()){note.textContent='Please add your name, a valid email and a message.';form.reportValidity();return}
     btn.disabled=true;btn.textContent='Sending…';note.textContent='';
     try{
-      const r=await fetch('https://formsubmit.co/ajax/hello@muzii.world',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
+      const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form),signal:ctl.signal});
+      clearTimeout(tm);
       const d=await r.json().catch(()=>({}));
       if(!r.ok||String(d.success)==='false')throw new Error(d.message||'failed');
       form.hidden=true;document.getElementById('thanks').hidden=false;
     }catch(err){
       btn.disabled=false;btn.textContent='Send enquiry';
-      note.innerHTML='Something went wrong. Please email <a href="mailto:hello@muzii.world">hello@muzii.world</a>.';
+      note.innerHTML='It didn\'t go through. Please email me at <a href="mailto:hello@muzii.world">hello@muzii.world</a>.';
     }
   });
 }
