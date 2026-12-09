@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TIERRA Studio</title>
-<meta name="claude:search" content="A dark, elegant portfolio for TIERRA Studio, a creative studio for social media, film, print, flyers, web design and brand identity. Ivory serif type over a full-bleed photograph, a row of category tabs that each open a seamless gallery, monthly partnership packages and an enquiry form. It reads like a fashion house lookbook.">
+<meta name="claude:search" content="A dark, elegant portfolio for TIERRA Studio, a creative studio for social media, film, print, flyers, web design and brand identity. Ivory serif type over a full-bleed photograph, a row of category tabs that each open a seamless gallery, monthly partnership packages and an enquiry form that emails the studio directly. It reads like a fashion house lookbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
 <style>
@@ -169,6 +169,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);outline:none}
 .note{margin:0;color:var(--mute);font-size:17px}
 .small{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:clamp(64px,8vw,110px);padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:16px}
 .small a{text-decoration:none}.small a:hover{color:var(--ink)}
+.thanks{text-align:center;margin:44px auto 0;max-width:560px}
+.thanks h3{font-size:clamp(30px,3vw,42px);font-style:italic;margin-bottom:10px}
+.thanks p{margin:0;color:var(--mute);font-style:italic;font-size:20px}
 @media(max-width:600px){form{grid-template-columns:1fr}}
 </style>
 <footer class="end pad" id="contact">
@@ -176,14 +179,18 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);outline:none}
     <h2>Let's work together</h2>
     <p>hello@muzii.world</p>
   </div>
-  <form id="form" novalidate>
+  <form id="form" action="https://formsubmit.co/hello@muzii.world" method="POST">
+    <input type="hidden" name="_subject" value="New enquiry from muzii.world">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <label><span class="sc">Name</span><input id="fName" name="name" autocomplete="name" required></label>
     <label><span class="sc">Email</span><input id="fEmail" name="email" type="email" autocomplete="email" required></label>
     <label class="full"><span class="sc">Interested in</span>
-      <select id="fType"><option>Brand design</option><option>Brand &amp; social</option><option>Full creative</option><option>Something else</option></select></label>
+      <select id="fType" name="interested_in"><option>Brand design</option><option>Brand &amp; social</option><option>Full creative</option><option>Something else</option></select></label>
     <label class="full"><span class="sc">Message</span><textarea id="fMsg" name="message" required></textarea></label>
-    <div class="send"><button class="box" type="submit">Send enquiry</button><button class="box" type="button" id="copy">Copy address</button><p class="note" id="note" aria-live="polite"></p></div>
+    <div class="send"><button class="box" type="submit" id="sendBtn">Send enquiry</button><p class="note" id="note" aria-live="polite"></p></div>
   </form>
+  <div class="thanks" id="thanks" hidden><h3>Thank you</h3><p>Your message is on its way. I'll be in touch soon.</p></div>
   <div class="small"><span>TIERRA Studio by Muzii</span><a href="https://www.instagram.com/tierra__studio/">Instagram</a></div>
 </footer>
 
@@ -231,21 +238,20 @@ input:focus,textarea:focus,select:focus{border-color:var(--ink);outline:none}
   gSide.addEventListener('click',e=>{const b=e.target.closest('.sub button');if(b)showSocial(b.textContent)});
   select(0,false);
 
-  const note=document.getElementById('note');
-  document.getElementById('form').addEventListener('submit',e=>{
+  const note=document.getElementById('note'),form=document.getElementById('form'),btn=document.getElementById('sendBtn');
+  form.addEventListener('submit',async e=>{
     e.preventDefault();
-    const name=document.getElementById('fName').value.trim(),email=document.getElementById('fEmail').value.trim(),msg=document.getElementById('fMsg').value.trim(),type=document.getElementById('fType').value;
-    if(!name||!email||!msg){note.textContent='Please add your name, email and a message.';return}
-    const subject=`Enquiry: ${type} · ${name}`;
-    const body=`${msg}\n\n${name}\n${email}`;
-    const url='https://mail.google.com/mail/?view=cm&fs=1&to=hello@muzii.world&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    const w=window.open(url,'_blank','noopener');
-    note.textContent=w?'Your message is ready to send in the new tab.':'Your browser blocked the new tab. Please email hello@muzii.world.';
-    if(!w){location.href='mailto:hello@muzii.world?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
-  });
-  document.getElementById('copy').addEventListener('click',async()=>{
-    try{await navigator.clipboard.writeText('hello@muzii.world');note.textContent='Copied'}
-    catch(e){note.textContent='hello@muzii.world'}
+    if(!form.checkValidity()){note.textContent='Please add your name, a valid email and a message.';form.reportValidity();return}
+    btn.disabled=true;btn.textContent='Sending…';note.textContent='';
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/hello@muzii.world',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok||String(d.success)==='false')throw new Error(d.message||'failed');
+      form.hidden=true;document.getElementById('thanks').hidden=false;
+    }catch(err){
+      btn.disabled=false;btn.textContent='Send enquiry';
+      note.innerHTML='Something went wrong. Please email <a href="mailto:hello@muzii.world">hello@muzii.world</a>.';
+    }
   });
 }
 </script>
